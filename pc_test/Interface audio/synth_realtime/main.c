@@ -23,7 +23,7 @@ int main() {
     Pa_Initialize();
     PolyOsc osc = {0};
     osc.freq[0] = 440.0f; // A4 ; osc1
-    osc.freq[1]=660.0f; // osc2
+    osc.freq[1]=1320.0f; // osc2
 
     PaStream *stream;
     Pa_OpenDefaultStream(&stream, 0, 1, paFloat32, SAMPLE_RATE, 256, audio_callback, &osc);
