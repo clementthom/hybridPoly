@@ -1,8 +1,10 @@
+#include <portaudio.h>
 #ifndef OSCILLATOR_H
 #define OSCILLATOR_H
 
 
 //structs
+
 typedef struct {
 
     float phase;
@@ -30,5 +32,7 @@ static int audio_callback(const void *input, void *output,
     const PaStreamCallbackTimeInfo* timeInfo,
     PaStreamCallbackFlags statusFlags,
     void *userData); 
+
+
 
 #endif
