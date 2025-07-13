@@ -33,6 +33,6 @@ static int audio_callback(const void *input, void *output,
     PaStreamCallbackFlags statusFlags,
     void *userData); 
 
-
+int oscillator();
 
 #endif

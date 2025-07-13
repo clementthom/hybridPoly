@@ -1,18 +1,59 @@
 CC=gcc
-CFLAGS=-Wall -O2
-DEBUG_CFLAGS=-Wall -g -O0
+CFLAGS=-Wall -O2 -Iinclude
+DEBUG_CFLAGS=-Wall -g -O0 -Iinclude
 LIBS=-lportaudio -lm
+TARGET=main
 
+# Source files
+SRC_DIR=src
+MAIN_SRC=$(SRC_DIR)/main.c
+OSCILLATOR_SRC=$(SRC_DIR)/sound/oscillator.c
+ANALOGPROCESSING_SRC=$(SRC_DIR)/sound/analogProcessing.c
 
-all: main
-main: src/main.c
-	$(CC) $(CFLAGS) -o main src/main.c $(LIBS)
+# Object files
+OBJ_DIR=build
+MAIN_OBJ=$(OBJ_DIR)/main.o
+OSCILLATOR_OBJ=$(OBJ_DIR)/sound_oscillator.o
+ANALOGPROCESSING_OBJ=$(OBJ_DIR)/sound_analogProcessing.o
 
-debug: src/main.c
-	$(CC) $(DEBUG_CFLAGS) -o main src/main.c $(LIBS)
+OBJ_FILES=$(MAIN_OBJ) $(OSCILLATOR_OBJ) $(ANALOGPROCESSING_OBJ)
 
-oscillator: src/oscillator.c
-	$(CC) $(CFLAGS) -o oscillator src/oscillator.c $(LIBS)
-	
+.PHONY: all clean debug
+
+all: $(TARGET)
+
+$(TARGET): $(OBJ_FILES)
+	$(CC) $(CFLAGS) -o $@ $^ $(LIBS)
+
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(OBJ_DIR)/sound/%.o: $(SRC_DIR)/sound/%.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(OBJ_DIR)/main.o: $(MAIN_SRC)
+	@mkdir -p $(OBJ_DIR)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(OBJ_DIR)/sound_oscillator.o: $(OSCILLATOR_SRC)
+	@mkdir -p $(OBJ_DIR)/sound
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(OBJ_DIR)/sound_analogProcessing.o: $(ANALOGPROCESSING_SRC)
+	@mkdir -p $(OBJ_DIR)/sound
+	$(CC) $(CFLAGS) -c $< -o $@
+
+debug: CFLAGS=$(DEBUG_CFLAGS)
+debug: $(TARGET)
+
 clean:
-	rm -f main
+	rm -rf $(OBJ_DIR) $(TARGET)
+
+# Additional rules for specific builds
+oscillator: $(OSCILLATOR_OBJ)
+	$(CC) $(CFLAGS) -o $@ $< $(LIBS)
+
+analogProcessing: $(ANALOGPROCESSING_OBJ)
+	$(CC) $(CFLAGS) -o $@ $< $(LIBS)
