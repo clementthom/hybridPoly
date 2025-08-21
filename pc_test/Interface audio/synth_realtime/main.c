@@ -54,7 +54,7 @@ static int audio_callback(const void *input, void *output,
     PolyOsc *osc = (PolyOsc*)userData;
     float *out = (float*)output;
     for (unsigned long i = 0; i < frameCount; i++) {
-        float sample = 0.2f * saw(osc->phase[0]) + 0.2f * square(osc->phase[1]) + 0.2f * noise();
+        float sample = 0.2f * saw(osc->phase[0]) + 0.2f * saw(osc->phase[1]);
         out[i] = sample / 2.0f; // prevent clipping
         for (int v = 0; v < 2; v++) {
             osc->phase[v] += TAU * osc->freq[v] / SAMPLE_RATE;
@@ -93,5 +93,5 @@ float triangle(float phase) {
 }
 
 float noise() {
-    return rand()/RAND_MAX;
+    return (float)(rand()) / (float)(RAND_MAX);
 }
