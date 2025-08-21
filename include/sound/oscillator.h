@@ -35,4 +35,9 @@ static int audio_callback(const void *input, void *output,
 
 int oscillator();
 
+float square(float phase, float dutyCycle);
+float saw(float phase);
+float triangle(float phase);
+float noise();
+
 #endif

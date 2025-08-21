@@ -8,7 +8,7 @@
 #define TAU 6.28318530717958647692f  // 2 * pi
 
 
-float square(float phase);
+float square(float phase, float dutyCycle);
 float saw(float phase);
 float triangle(float phase);
 float noise();
@@ -54,7 +54,7 @@ static int audio_callback(const void *input, void *output,
     PolyOsc *osc = (PolyOsc*)userData;
     float *out = (float*)output;
     for (unsigned long i = 0; i < frameCount; i++) {
-        float sample = 0.2f * saw(osc->phase[0]) + 0.2f * saw(osc->phase[1]);
+        float sample = 0.2f * square(osc->phase[0], 0.25) + 0.2f * square(osc->phase[1], 0.50);
         out[i] = sample / 2.0f; // prevent clipping
         for (int v = 0; v < 2; v++) {
             osc->phase[v] += TAU * osc->freq[v] / SAMPLE_RATE;
@@ -64,34 +64,4 @@ static int audio_callback(const void *input, void *output,
     return paContinue;
 }
 
-float square(float phase) {
-    if (phase > TAU/2) {
-        return 0;
-    }
-    else {
-        return 1;
-    }
-}
 
-
-float saw(float phase) {
-    if (phase != 0) {
-        return phase/TAU;
-    }
-    else {
-        return 0;
-    }
-}
-
-float triangle(float phase) {
-    if (phase < TAU/4) {
-        return phase/TAU;
-    }
-    else {
-        return 1 - (phase/TAU);
-    }
-}
-
-float noise() {
-    return (float)(rand()) / (float)(RAND_MAX);
-}

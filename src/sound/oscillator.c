@@ -43,7 +43,7 @@ static int audio_callback(const void *input, void *output,
     OscillatorSet* oscillator = (OscillatorSet*)userData;
     float *out = (float*)output;
     for (unsigned long i = 0; i < frameCount; i++) {
-        float sample = 0.2f * sinf(oscillator->osc1.phase)
+        float sample = 0.2f * square(oscillator->osc1.phase, 0.5)
                     +  0.1f * sinf(oscillator->osc2.phase)
                     +  0.05f * sinf(oscillator->osc3.phase) ;
         out[i] = sample / 2.0f; // prevent clipping
@@ -56,4 +56,37 @@ static int audio_callback(const void *input, void *output,
         if (oscillator->osc3.phase >= TAU) oscillator->osc3.phase -= TAU;
     }
     return paContinue;
+}
+
+
+float square(float phase, float dutyCycle) {
+    if (phase > TAU/2*dutyCycle) {
+        return 0;
+    }
+    else {
+        return 1;
+    }
+}
+
+
+float saw(float phase) {
+    if (phase != 0) {
+        return phase/TAU;
+    }
+    else {
+        return 0;
+    }
+}
+
+float triangle(float phase) {
+    if (phase < TAU/4) {
+        return phase/TAU;
+    }
+    else {
+        return 1 - (phase/TAU);
+    }
+}
+
+float noise() {
+    return (float)(rand()) / (float)(RAND_MAX);
 }
