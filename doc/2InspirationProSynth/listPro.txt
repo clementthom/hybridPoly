@@ -1,0 +1,15 @@
+1 : Synclavier
+    http://500sound.com/uniquesync.html
+
+2 : Emu Emax
+    https://ia601602.us.archive.org/23/items/E-muSystemsEmaxServiceManual/EmaxServiceManual.pdf
+
+3 : Emu Emulator III
+    https://archive.org/details/e-mu_Emulator_III_Service_Manual/page/n95/mode/1up
+
+4 : PPG Wave 2.3
+    https://www.hermannseib.com/documents/w23_serv.pdf
+
+5 : MOOG Voyager
+    https://www.synthxl.com/moog-voyager/
+    https://www.synthxl.com/wp-content/uploads/2020/04/Minimoog-Voyager-Owner-Manual.pdf

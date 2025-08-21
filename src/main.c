@@ -8,10 +8,6 @@
 #include "../include/sound/oscillator.h"
 
 
-#define SAMPLE_RATE 100000 // 100kHz 
-#define TAU 6.28318530717958647692f  // 2 * pi
-
-
 
 int main() {
 

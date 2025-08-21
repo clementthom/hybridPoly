@@ -1,0 +1,47 @@
+1 : TeensyPoly6
+    https://www.youtube.com/watch?v=Exk_K2VwGu0
+    https://github.com/albnys/TeensyPoly6
+
+2 : Minidexed
+    https://www.youtube.com/watch?v=Z3t94ceMHJo&t=90s
+    https://github.com/probonopd/MiniDexed
+
+3 : Building a DIY Minimoog
+    https://www.youtube.com/watch?v=PATlf0W3m7k
+
+4 : Daydreamer Synth
+    https://www.daydreamersynth.com/resources
+    https://static1.squarespace.com/static/678b27f3f0717f736cb59b50/t/67e98a171386852b6b407edc/1743358521095/DayDreamer+Synth+User+Manual.pdf
+    https://github.com/daydreamerSynth/daydreamer_synth1/blob/main/daydreamersource/daydreamersource.ino
+    https://github.com/daydreamerSynth/daydreamer_synth1/tree/main
+    https://static1.squarespace.com/static/678b27f3f0717f736cb59b50/t/67b3e1891ac77a6b14381767/1739841931754/DayDreamer+Synth+1+Schematics.pdf
+
+5 : Analog Polysynth
+    https://www.youtube.com/watch?v=3vlqWBn1umI
+    https://github.com/polykit/polykit-x-voice-card
+    https://www.analog.com/media/en/technical-documentation/data-sheets/AD5676.pdf
+    https://www.youtube.com/watch?v=PgTKbzN74_U
+    https://www.ti.com/lit/an/slva704/slva704.pdf
+    https://en.wikipedia.org/wiki/Rotary_encoder
+    https://en.wikipedia.org/wiki/I%C2%B2C
+    https://polykit.rocks/open-source-analog-polyphonic-synthesizer/                            (le plus important : contient des liens utiles)
+
+6 : Juno DIY
+    https://www.youtube.com/watch?v=hBFbo3VF1TQ
+
+
+7 : Multi-voice synthesizer
+    https://community.element14.com/challenges-projects/project14/musictime/b/blog/posts/multi-voice-synthesizer---initial-design
+    https://community.element14.com/challenges-projects/project14/musictime/b/blog/posts/multi-voice-synthesizer---part-2---voice-module-rework
+    https://community.element14.com/challenges-projects/project14/musictime/b/blog/posts/multi-voice-synthesizer---part-3---main-board-rework-and-echo-module-bring-up
+    https://community.element14.com/challenges-projects/project14/musictime/b/blog/posts/multi-voice-synthesizer---part-4---new-schematics-and-layouts
+    https://community.element14.com/challenges-projects/project14/musictime/b/blog/posts/multi-voice-synthesizer---part-5---let-s-make-some-noise
+    https://community.element14.com/challenges-projects/project14/musictime/b/blog/posts/multi-voice-synthesizer---part-6---the-pieces-are-coming-together
+    https://community.element14.com/challenges-projects/project14/musictime/b/blog/posts/multi-voice-synthesizer---part-7---adding-noise-back-into-the-mix
+
+8 : Zynthian
+    https://shop.zynthian.org/
+    https://wiki.zynthian.org/index.php/Zynthian_Wiki_Home
+
+9 : jx2044
+    https://gearspace.com/board/electronic-music-instruments-and-electronic-music-production/1453989-jx2044-my-new-analog-polysynth-project.html
