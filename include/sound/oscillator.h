@@ -3,6 +3,16 @@
 #define OSCILLATOR_H
 
 
+//enums
+
+enum waveform {
+    SINE,
+    SQUARE,
+    TRIANGLE,
+    SAW,
+    NOISE
+};
+
 //structs
 
 typedef struct {
@@ -10,9 +20,9 @@ typedef struct {
     float phase;
     float frequency;
     float dutyCycle;
-    char* waveform;
+    float volume;
 
-    int active;
+    enum waveform waveform;
 
 }Oscillator;
 
@@ -39,5 +49,7 @@ float square(float phase, float dutyCycle);
 float saw(float phase);
 float triangle(float phase);
 float noise();
+
+float sampleOsc(Oscillator osc);
 
 #endif

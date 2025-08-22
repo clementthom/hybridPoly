@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <math.h>
 #include <portaudio.h>
+#include <string.h>
 
 #include "../../include/sound/oscillator.h" 
 
@@ -14,9 +15,25 @@
 int oscillator() {
     Pa_Initialize(); //initialize PortAudio
     OscillatorSet oscillator = {0};
+
+    oscillator.osc1.phase = 0;
     oscillator.osc1.frequency = 220.0f;
-    oscillator.osc2.frequency = 220.0f*2;
-    oscillator.osc3.frequency = 220.0f*3;
+    oscillator.osc1.dutyCycle = 0.5f;
+    oscillator.osc1.volume=0.5f;
+    oscillator.osc1.waveform=SAW;
+
+    oscillator.osc2.phase = 0;
+    oscillator.osc2.frequency = 221.0f;
+    oscillator.osc2.dutyCycle = 0.7f;
+    oscillator.osc2.volume=0.5f;
+    oscillator.osc2.waveform=SQUARE;
+
+    oscillator.osc3.phase = 0;
+    oscillator.osc3.frequency = 219.0f;
+    oscillator.osc3.dutyCycle = 0.5f;
+    oscillator.osc3.volume=0.5f;
+    oscillator.osc3.waveform=SAW;
+
 
     PaStream *stream;
     Pa_OpenDefaultStream(&stream, 0, 1, paFloat32, SAMPLE_RATE, 256, audio_callback, &oscillator);
@@ -43,9 +60,9 @@ static int audio_callback(const void *input, void *output,
     OscillatorSet* oscillator = (OscillatorSet*)userData;
     float *out = (float*)output;
     for (unsigned long i = 0; i < frameCount; i++) {
-        float sample = 0.2f * square(oscillator->osc1.phase, 0.5)
-                    +  0.1f * sinf(oscillator->osc2.phase)
-                    +  0.05f * sinf(oscillator->osc3.phase) ;
+        float sample = sampleOsc(oscillator->osc1)
+                    +  sampleOsc(oscillator->osc2)
+                    +  sampleOsc(oscillator->osc3) ;
         out[i] = sample / 2.0f; // prevent clipping
         oscillator->osc1.phase += TAU * oscillator->osc1.frequency / SAMPLE_RATE;
         oscillator->osc2.phase += TAU * oscillator->osc2.frequency / SAMPLE_RATE;
@@ -89,4 +106,26 @@ float triangle(float phase) {
 
 float noise() {
     return (float)(rand()) / (float)(RAND_MAX);
+}
+
+float sampleOsc(Oscillator osc) {
+    switch (osc.waveform) {
+    case SINE:
+        return (osc.volume * sin(osc.phase));
+
+    case SQUARE:
+        return (osc.volume * square(osc.phase, osc.dutyCycle));
+    
+    case TRIANGLE:
+        return (osc.volume * triangle(osc.phase));
+
+    case SAW:
+        return (osc.volume * saw(osc.phase));
+
+    case NOISE:
+        return (osc.volume * noise());
+
+    default:
+        return 0;
+    }
 }
