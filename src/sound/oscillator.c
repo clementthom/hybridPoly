@@ -12,58 +12,37 @@
 
 
 
-int oscillator() {
-    Pa_Initialize(); //initialize PortAudio
+OscillatorSet initialiseOscillator() {
     OscillatorSet oscillator = {0};
 
     oscillator.osc1.phase = 0;
-    oscillator.osc1.frequency = 220.0f;
+    oscillator.osc1.frequency = 147.0f;
     oscillator.osc1.dutyCycle = 0.5f;
-    oscillator.osc1.volume=0.5f;
+    oscillator.osc1.volume=0.3f;
     oscillator.osc1.waveform=SAW;
 
     oscillator.osc2.phase = 0;
-    oscillator.osc2.frequency = 221.0f;
-    oscillator.osc2.dutyCycle = 0.7f;
-    oscillator.osc2.volume=0.5f;
-    oscillator.osc2.waveform=SQUARE;
+    oscillator.osc2.frequency = 148.0f;
+    oscillator.osc2.dutyCycle = 0.5f;
+    oscillator.osc2.volume=0.3f;
+    oscillator.osc2.waveform=SAW;
 
     oscillator.osc3.phase = 0;
-    oscillator.osc3.frequency = 219.0f;
+    oscillator.osc3.frequency = 146.0f;
     oscillator.osc3.dutyCycle = 0.5f;
-    oscillator.osc3.volume=0.5f;
+    oscillator.osc3.volume=0.3f;
     oscillator.osc3.waveform=SAW;
 
-
-    PaStream *stream;
-    Pa_OpenDefaultStream(&stream, 0, 1, paFloat32, SAMPLE_RATE, 256, audio_callback, &oscillator);
-    Pa_StartStream(stream);
-
-    printf("osc1 frequency : %f Hz.", oscillator.osc1.frequency);
-    printf("osc2 frequency : %f Hz.", oscillator.osc2.frequency);
-    printf("osc3 frequency : %f Hz.", oscillator.osc3.frequency);
-    getchar();
-
-    Pa_StopStream(stream);
-    Pa_CloseStream(stream);
-    Pa_Terminate();
-
-    return 0;
+    return oscillator;
 }
 
-
-static int audio_callback(const void *input, void *output,
-    unsigned long frameCount,
-    const PaStreamCallbackTimeInfo* timeInfo,
-    PaStreamCallbackFlags statusFlags,
-    void *userData) {
-    OscillatorSet* oscillator = (OscillatorSet*)userData;
-    float *out = (float*)output;
-    for (unsigned long i = 0; i < frameCount; i++) {
+float playOscillator(OscillatorSet *oscillator) {
+    float out = 0;
+    for (unsigned long i = 0; i < 1; i++) {
         float sample = sampleOsc(oscillator->osc1)
                     +  sampleOsc(oscillator->osc2)
-                    +  sampleOsc(oscillator->osc3) ;
-        out[i] = sample / 2.0f; // prevent clipping
+                    +  sampleOsc(oscillator->osc3);
+        out = sample / 2.0f; // prevent clipping
         oscillator->osc1.phase += TAU * oscillator->osc1.frequency / SAMPLE_RATE;
         oscillator->osc2.phase += TAU * oscillator->osc2.frequency / SAMPLE_RATE;
         oscillator->osc3.phase += TAU * oscillator->osc3.frequency / SAMPLE_RATE;
@@ -72,7 +51,7 @@ static int audio_callback(const void *input, void *output,
         if (oscillator->osc2.phase >= TAU) oscillator->osc2.phase -= TAU;
         if (oscillator->osc3.phase >= TAU) oscillator->osc3.phase -= TAU;
     }
-    return paContinue;
+    return out;
 }
 
 

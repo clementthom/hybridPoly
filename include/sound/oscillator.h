@@ -37,13 +37,8 @@ typedef struct {
 
 
 //functions declaration
-static int audio_callback(const void *input, void *output,
-    unsigned long frameCount,
-    const PaStreamCallbackTimeInfo* timeInfo,
-    PaStreamCallbackFlags statusFlags,
-    void *userData); 
-
-int oscillator();
+OscillatorSet initialiseOscillator();
+float playOscillator(OscillatorSet *oscillator);
 
 float square(float phase, float dutyCycle);
 float saw(float phase);
