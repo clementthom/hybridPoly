@@ -10,22 +10,29 @@
 
 #define SAMPLE_RATE 100000 // 100kHz 
 #define TAU 6.28318530717958647692f  // 2 * pi
+#define POLYPHONY_NUMBER 1 // number of max voices that can be played simultaneously
 
 
 
 int main() {
 
     Pa_Initialize(); //initialize PortAudio
-    OscillatorSet *allVoices[16];
-    allVoices[0] = initialiseOscillator();
+    OscillatorSet *allVoices[POLYPHONY_NUMBER];
+    for(int i = 0; i < POLYPHONY_NUMBER; i++) {
+        allVoices[i] = initialiseOscillator();
+    }
+    
+    //test for one frequency : monophonic
+    int currentPlayedNote = -20;
+    allVoices[0]->frequency=440 * pow(2, (double)currentPlayedNote /12); 
 
     PaStream *stream;
     Pa_OpenDefaultStream(&stream, 0, 1, paFloat32, SAMPLE_RATE, 256, audio_callback, &allVoices);
     Pa_StartStream(stream);
 
-    printf("osc1 frequency : %f Hz.", allVoices[0]->osc1.frequency);
-    printf("osc1 frequency : %f Hz.", allVoices[0]->osc2.frequency);
-    printf("osc1 frequency : %f Hz.", allVoices[0]->osc3.frequency);
+    printf("osc1 frequency : %f Hz.", allVoices[0]->osc1.detuning+allVoices[0]->frequency);
+    printf("osc1 frequency : %f Hz.", allVoices[0]->osc2.detuning+allVoices[0]->frequency);
+    printf("osc1 frequency : %f Hz.", allVoices[0]->osc3.detuning+allVoices[0]->frequency);
     getchar();
 
     Pa_StopStream(stream);

@@ -18,7 +18,7 @@ enum waveform {
 typedef struct {
 
     float phase;
-    float frequency;
+    float detuning;
     float dutyCycle;
     float volume;
 
@@ -28,6 +28,8 @@ typedef struct {
 
 
 typedef struct {
+
+    float frequency;
 
     Oscillator osc1;
     Oscillator osc2;
