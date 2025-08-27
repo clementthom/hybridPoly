@@ -12,26 +12,26 @@
 
 
 
-OscillatorSet initialiseOscillator() {
-    OscillatorSet oscillator = {0};
+OscillatorSet *initialiseOscillator() {
+    OscillatorSet *oscillator = malloc(sizeof(OscillatorSet));
 
-    oscillator.osc1.phase = 0;
-    oscillator.osc1.frequency = 147.0f;
-    oscillator.osc1.dutyCycle = 0.5f;
-    oscillator.osc1.volume=0.3f;
-    oscillator.osc1.waveform=SAW;
+    oscillator->osc1.phase = 0;
+    oscillator->osc1.frequency = 147.0f;
+    oscillator->osc1.dutyCycle = 0.5f;
+    oscillator->osc1.volume=0.3f;
+    oscillator->osc1.waveform=SAW;
 
-    oscillator.osc2.phase = 0;
-    oscillator.osc2.frequency = 148.0f;
-    oscillator.osc2.dutyCycle = 0.5f;
-    oscillator.osc2.volume=0.3f;
-    oscillator.osc2.waveform=SAW;
+    oscillator->osc2.phase = 0;
+    oscillator->osc2.frequency = 148.0f;
+    oscillator->osc2.dutyCycle = 0.5f;
+    oscillator->osc2.volume=0.3f;
+    oscillator->osc2.waveform=SAW;
 
-    oscillator.osc3.phase = 0;
-    oscillator.osc3.frequency = 146.0f;
-    oscillator.osc3.dutyCycle = 0.5f;
-    oscillator.osc3.volume=0.3f;
-    oscillator.osc3.waveform=SAW;
+    oscillator->osc3.phase = 0;
+    oscillator->osc3.frequency = 146.0f;
+    oscillator->osc3.dutyCycle = 0.5f;
+    oscillator->osc3.volume=0.3f;
+    oscillator->osc3.waveform=SAW;
 
     return oscillator;
 }

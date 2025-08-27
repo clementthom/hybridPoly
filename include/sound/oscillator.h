@@ -37,7 +37,7 @@ typedef struct {
 
 
 //functions declaration
-OscillatorSet initialiseOscillator();
+OscillatorSet *initialiseOscillator();
 float playOscillator(OscillatorSet *oscillator);
 
 float square(float phase, float dutyCycle);

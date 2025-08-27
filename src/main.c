@@ -17,7 +17,7 @@ int main() {
 
     Pa_Initialize(); //initialize PortAudio
     OscillatorSet *allVoices[16];
-    *allVoices[0] = initialiseOscillator();
+    allVoices[0] = initialiseOscillator();
 
     PaStream *stream;
     Pa_OpenDefaultStream(&stream, 0, 1, paFloat32, SAMPLE_RATE, 256, audio_callback, &allVoices);
