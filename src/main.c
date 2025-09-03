@@ -1,14 +1,19 @@
+#define _POSIX_C_SOURCE 199309L //allows to use CLOCK_MONOTONIC in time.h
+
 #include <stdlib.h>
 #include <stdio.h>
+#include <unistd.h> // to use close() for file descriptors and other (eg timer int) 
 #include <portaudio.h>
 #include <math.h>
-
+#include <sys/timerfd.h> //for time interrupt
+#include <time.h>
+#include <poll.h>
 
 #include "../include/main.h"
 #include "../include/sound/oscillator.h"
 
 
-#define SAMPLE_RATE 100000 // 100kHz 
+#define SAMPLE_RATE 100000 // 100kHz    
 #define TAU 6.28318530717958647692f  // 2 * pi
 #define POLYPHONY_NUMBER 1 // number of max voices that can be played simultaneously
 
@@ -17,13 +22,48 @@
 int main() {
 
     Pa_Initialize(); //initialize PortAudio
+    int timerfd = timerfd_create(CLOCK_MONOTONIC, 0); //timer construction, fd for file descriptor
+    if (timerfd == -1) {
+        perror("timerfd_create");
+        return 1;
+    }
+    
+
+    // Timer parameters definitions
+    // Set timer to expire every 1 sample (1e4 nanoseconds for 100 kHz)
+    // Initialisation
+    struct itimerspec timerSpec; //initialisation timer specifications (see parameters below)
+    timerSpec.it_value.tv_nsec = pow(10, 9)/SAMPLE_RATE; //one timer expiration for every sample
+    timerSpec.it_value.tv_sec=0; //not used, here as reminder
+    // The time interval after each expiration
+    timerSpec.it_interval.tv_nsec = pow(10, 9)/SAMPLE_RATE;
+    timerSpec.it_interval.tv_sec=0;
+
+    //timer launch
+    if (timerfd_settime(timerfd, 0, &timerSpec, NULL) == -1) {
+        perror("timerfd_settime");
+        close(timerfd);
+        return 1;
+    }
+
+    /*
+    //Start timer thread (multitask mandatory)
+    pthread_t timer_thread;
+    pthread_create(&timer_thread, NULL, timerThread, &timerfd); */
+
+    //poll setup
+    struct pollfd pfd;
+    struct pollfd pfds[1]; //pollfd array
+    pfd.events=POLLIN;
+
+
     OscillatorSet *allVoices[POLYPHONY_NUMBER];
     for(int i = 0; i < POLYPHONY_NUMBER; i++) {
         allVoices[i] = initialiseOscillator();
     }
     
     //test for one frequency : monophonic
-    int currentPlayedNote = -20;
+    int currentPlayedNote = -19; // compared to A4
     allVoices[0]->frequency=440 * pow(2, (double)currentPlayedNote /12); 
 
     PaStream *stream;
@@ -58,3 +98,26 @@ static int audio_callback(const void *input, void *outputBuffer,
 
         return paContinue;
 }
+
+/*
+// Timer thread function
+void *timerThread(void *arg) {
+    int timerfd = *(int *)arg;
+    struct pollfd pfd = {.fd = timerfd, .events = POLLIN};
+    uint64_t expirations;
+
+    while (1) {
+        poll(&pfd, 1, -1);  // Block until timer expires (1ms)
+        read(timerfd, &expirations, sizeof(expirations));
+
+        // Update all active envelopes
+        for (int v = 0; v < POLYPHONY_NUMBER; v++) {
+            if (allVoices[v] != NULL && allEnvelopes[v].state != ENV_IDLE) {
+                processEnvelope(&allEnvelopes[v], 1.0f);  // 1ms time step
+                applyEnvelopeToOscillator(allVoices[v], &allEnvelopes[v]);
+            }
+        }
+    }
+    return NULL;
+}
+    */

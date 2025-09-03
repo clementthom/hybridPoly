@@ -9,6 +9,7 @@ static int audio_callback(const void *input, void *output,
     const PaStreamCallbackTimeInfo* timeInfo,
     PaStreamCallbackFlags statusFlags,
     void *userData); 
-
     
+void *timerThread(void *arg); //timer thread actions
+
 #endif
