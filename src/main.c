@@ -2,12 +2,14 @@
 
 #include <stdlib.h>
 #include <stdio.h>
+#include <stdint.h> // allows to use more types (eg uint64_t)
 #include <unistd.h> // to use close() for file descriptors and other (eg timer int) 
 #include <portaudio.h>
 #include <math.h>
 #include <sys/timerfd.h> //for time interrupt
 #include <time.h>
 #include <poll.h>
+#include <pthread.h> // to use threads and associated functions (eg pthread_create)
 
 #include "../include/main.h"
 #include "../include/sound/oscillator.h"
@@ -33,11 +35,12 @@ int main() {
     // Set timer to expire every 1 sample (1e4 nanoseconds for 100 kHz)
     // Initialisation
     struct itimerspec timerSpec; //initialisation timer specifications (see parameters below)
-    timerSpec.it_value.tv_nsec = pow(10, 9)/SAMPLE_RATE; //one timer expiration for every sample
+    timerSpec.it_value.tv_nsec = pow(10, 9)/SAMPLE_RATE * SAMPLE_RATE /10; //one timer expiration for every sample
     timerSpec.it_value.tv_sec=0; //not used, here as reminder
     // The time interval after each expiration
-    timerSpec.it_interval.tv_nsec = pow(10, 9)/SAMPLE_RATE;
+    timerSpec.it_interval.tv_nsec = pow(10, 9)/SAMPLE_RATE * SAMPLE_RATE/10;
     timerSpec.it_interval.tv_sec=0;
+
 
     //timer launch
     if (timerfd_settime(timerfd, 0, &timerSpec, NULL) == -1) {
@@ -46,15 +49,13 @@ int main() {
         return 1;
     }
 
-    /*
+
+
     //Start timer thread (multitask mandatory)
     pthread_t timer_thread;
-    pthread_create(&timer_thread, NULL, timerThread, &timerfd); */
+    pthread_create(&timer_thread, NULL, timerThread, &timerfd); 
 
-    //poll setup
-    struct pollfd pfd;
-    struct pollfd pfds[1]; //pollfd array
-    pfd.events=POLLIN;
+    
 
 
     OscillatorSet *allVoices[POLYPHONY_NUMBER];
@@ -99,25 +100,24 @@ static int audio_callback(const void *input, void *outputBuffer,
         return paContinue;
 }
 
-/*
+
 // Timer thread function
 void *timerThread(void *arg) {
     int timerfd = *(int *)arg;
-    struct pollfd pfd = {.fd = timerfd, .events = POLLIN};
+    //poll setup
+    struct pollfd pfd;
+    pfd.fd = timerfd; //file descriptor of the poll is the same as the one for the timer
+    pfd.events=POLLIN;
     uint64_t expirations;
 
     while (1) {
-        poll(&pfd, 1, -1);  // Block until timer expires (1ms)
+        poll(&pfd, 1, -1);  // Block until timer expires (1ms) --> -1 is the blocking parameter (see poll.h)
         read(timerfd, &expirations, sizeof(expirations));
 
         // Update all active envelopes
         for (int v = 0; v < POLYPHONY_NUMBER; v++) {
-            if (allVoices[v] != NULL && allEnvelopes[v].state != ENV_IDLE) {
-                processEnvelope(&allEnvelopes[v], 1.0f);  // 1ms time step
-                applyEnvelopeToOscillator(allVoices[v], &allEnvelopes[v]);
-            }
+            printf("expiration\n");
         }
     }
     return NULL;
 }
-    */
