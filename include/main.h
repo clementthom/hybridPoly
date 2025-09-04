@@ -1,6 +1,13 @@
 #ifndef MAIN_H
 #define MAIN_H
 
+// structs
+
+typedef struct {
+        int *timer;
+        int timerfd;
+} TimerThreadArgs; //arguments to pass to the thread
+
 
 //functions declarations
 

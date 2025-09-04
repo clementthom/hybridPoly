@@ -36,21 +36,20 @@ OscillatorSet *initialiseOscillator() {
 }
 
 float playOscillator(OscillatorSet *oscillator) {
-    float out = 0;
-    for (unsigned long i = 0; i < 1; i++) {
+
         float sample = sampleOsc(oscillator->osc1)
                     +  sampleOsc(oscillator->osc2)
                     +  sampleOsc(oscillator->osc3);
-        out = sample / 2.0f; // prevent clipping
+        sample /= 2.0f; // prevent clipping
         oscillator->osc1.phase += TAU * (oscillator->osc1.detuning+oscillator->frequency) / SAMPLE_RATE;
         oscillator->osc2.phase += TAU * (oscillator->osc2.detuning+oscillator->frequency) / SAMPLE_RATE;
         oscillator->osc3.phase += TAU * (oscillator->osc3.detuning+oscillator->frequency) / SAMPLE_RATE;
         //reset phases
-        if (oscillator->osc1.phase >= TAU) oscillator->osc1.phase -= TAU;
-        if (oscillator->osc2.phase >= TAU) oscillator->osc2.phase -= TAU;
-        if (oscillator->osc3.phase >= TAU) oscillator->osc3.phase -= TAU;
-    }
-    return out;
+    if (oscillator->osc1.phase >= TAU) oscillator->osc1.phase -= TAU;
+    if (oscillator->osc2.phase >= TAU) oscillator->osc2.phase -= TAU;
+    if (oscillator->osc3.phase >= TAU) oscillator->osc3.phase -= TAU;
+    
+    return sample;
 }
 
 
