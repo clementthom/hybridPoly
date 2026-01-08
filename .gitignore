@@ -1,9 +1,0 @@
-# See https://help.github.com/ignore-files/ for more about ignoring files.
-
-#heavy documentation documents (eg videos)
-/doc/1InspirationOtherDIYSynth/3DIYMiniMoog/"Building a DIY Minimoog [PATlf0W3m7k].mp4"
-/doc/1InspirationOtherDIYSynth/5AnalogPolysynth/"A full analog SYNTHESIZER on one board including MULTIMODE FILTER [2grRbG7IwDw].mp4"
-/doc/1InspirationOtherDIYSynth/1TeensyPoly6/"Homemade Polyphonic Synthesizer! [Exk_K2VwGu0].mp4"
-
-#local links
-/doc/Preconception
